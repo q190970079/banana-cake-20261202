@@ -1,23 +1,23 @@
-"""Write the one-pound banana cake recipe to /output/entry.txt."""
-
-import os
+from pathlib import Path
 
 ENTRY = """One-Pound Banana Cake
-Oven 170°C/340°F (150°C fan). Line 23x13cm (2lb) loaf tin.
-1lb (454g) each: plain flour, soft butter, sugar, shelled eggs (9 large), peeled very ripe bananas (4, black-speckled). Plus 2 tsp baking powder, 1/2 tsp baking soda, 1 tsp salt, 2 tsp vanilla.
-1. Beat butter+sugar 3-4 min until pale, fluffy. Whisk flour+leaveners+salt. Mash bananas soft.
-2. Beat eggs in one by one, 30 sec each, scraping bowl. Add vanilla, then banana.
-3. Fold dry mix in 3 additions, just until no dry flour shows. Fill tin, level top.
-4. Bake 55-65 min until caramel-golden; skewer shows moist crumbs, not wet batter. Foil at 40 min if browning fast.
-5. Cool 15 min in tin, then on rack. Slice after 1 hour: moist, tender crumb.
-Variations: A) Brown butter; fold in 100g walnuts. B) 1 tsp cinnamon + 120g chocolate chunks.
-Tips: Moist crumb: banana late, stop mixing early. Even rise: room-temp butter/eggs, fresh leaveners, gentle folds. Banana flavour: fragrant bananas; salt+vanilla lift it."""
+Moist, fragrant, caramel-golden loaf.
+Need 454g (1 lb) each: plain flour; soft butter; sugar; shelled eggs (8-9 medium); peeled very ripe bananas (5-6, black-speckled). Oven 170C/150C fan/340F. Line 2lb loaf tin (21x11cm).
+1 Mash bananas to wet puree, tiny lumps ok.
+2 Beat butter+sugar 3-4 min till pale/fluffy.
+3 Beat eggs in singly, 30 sec each; if curdled add 1 tbsp flour.
+4 Fold flour in 3 lots, then banana, till no dry streaks. Don't overmix.
+5 Into tin, level. Bake 65-75 min at 170C/150C fan/340F till deep golden/springy; centre skewer clean/moist crumbs, not wet batter.
+6 Cool in tin 15 min, turn out, cool 1hr+ before thick slices.
+Variations: A Walnut: fold in 100g chopped walnuts, 30g on top. B Cocoa: whisk 30g cocoa into 1/3 batter, marble in tin.
+Tips: 1 Moist: ripe bananas; stop once combined, overmixing toughens. 2 Even rise: room-temp eggs/butter trap air; level batter. 3 Flavour: black-speckled bananas smell sweet; pale taste bland.
+"""
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+def main() -> None:
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
